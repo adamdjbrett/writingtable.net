@@ -29,7 +29,7 @@ export default function(eleventyConfig) {
 
 eleventyConfig.addPlugin(pluginWebc, {
     components: [
-        "_components/**/*.webc",
+        "src/_components/**/*.webc",
         "npm:@11ty/is-land/*.webc",
         "npm:@11ty/eleventy-img/*.webc"
     ]
@@ -74,18 +74,17 @@ eleventyConfig.addPlugin(pluginWebc, {
         return content;
     });
 
-    eleventyConfig.addPassthroughCopy({ "content/assets": "assets" });
+    eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
     eleventyConfig.addPassthroughCopy({ "node_modules/@11ty/is-land/is-land.js": "assets/is-land.js" });
 
-    eleventyConfig.addWatchTarget("./_components/**/*.webc");
-    eleventyConfig.addWatchTarget("./_includes/**/*.webc");
-    eleventyConfig.addWatchTarget("./_data/**/*.yaml");
+    eleventyConfig.ignores.add("src/_components/**");
+    eleventyConfig.addWatchTarget("./src/_components/**/*.webc");
+    eleventyConfig.addWatchTarget("./src/_includes/**/*.webc");
+    eleventyConfig.addWatchTarget("./src/_data/**/*.yaml");
 
     return {
         dir: {
-            input: "content",
-            includes: "../_includes",
-            data: "../_data",
+            input: "src",
             output: "_site"
         },
         templateFormats: ["webc", "md", "njk", "html"],

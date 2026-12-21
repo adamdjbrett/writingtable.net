@@ -3,11 +3,12 @@
   "version": "1.0.21",
   "type": "module",
   "scripts": {
-    "start": "eleventy --serve --quiet",
+    "start": "npm run dev",
     "build": "cross-env NODE_ENV=production eleventy",
     "debug": "DEBUG=Eleventy* eleventy --serve",
     "clean": "rm -rf _site",
-    "prod": "npm run clean && npm run build"
+    "prod": "npm run clean && npm run build",
+    "dev": "eleventy --quiet --serve --port=8080"
   },
   "repository": {
     "type": "git",

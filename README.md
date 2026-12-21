@@ -35,10 +35,10 @@ Need Help or have project ?? Contact Me
 
 ```text
 /
-├── _components/       # Modular WebC components (Hero, Who, Hosts, etc.)
-├── _data/             # Single Source of Truth (YAML data files)
-├── _includes/         # Base layouts and reusable fragments
-├── content/           # Main site content & assets
+├── src/               # Eleventy input
+│   ├── _components/   # Modular WebC components (Hero, Who, Hosts, etc.)
+│   ├── _data/         # Single Source of Truth (YAML data files)
+│   ├── _includes/     # Base layouts and reusable fragments
 │   └── assets/        # Static assets (CSS, JS, Images)
 └── eleventy.config.js # Zetta Core system configuration
 ```
@@ -47,9 +47,9 @@ Need Help or have project ?? Contact Me
 
 ### How to
 
-+ Update all your data on `_data/*.yaml`
-+ Play with component on `_components`
-+ Static or Public folder on `content/assets/*`
++ Update all your data on `src/_data/*.yaml`
++ Play with component on `src/_components`
++ Static or Public folder on `src/assets/*`
 
 ---
 

@@ -10,7 +10,7 @@ site:
 media:
   - name: assets
     label: Site Assets
-    input: content/assets
+    input: src/assets
     output: /assets
     categories:
       - image
